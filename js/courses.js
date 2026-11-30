@@ -1,9 +1,9 @@
 /* Список курсов. Новый курс: файлы глав в courses/<id>/, запись здесь со статусом 'ready'.
    CONTENT_V — версия файлов глав: увеличь после правки текста курса, чтобы браузеры не брали старую копию. */
-window.CONTENT_V = '4';
+window.CONTENT_V = '7';
 window.COURSES = [
   {
-    id: 'econometrics', title: 'Эконометрика', short: 'Эконометрика', teacher: 'В. В. Водянова', status: 'ready', chapterCount: 16,
+    id: 'econometrics', title: 'Эконометрика', short: 'Эконометрика', inline: 'эконометрика', teacher: 'В. В. Водянова', status: 'ready', chapterCount: 16,
     blurb: 'Регрессия и метод наименьших квадратов, проверка моделей, временные ряды и фиктивные переменные.',
     files: Array.from({ length: 16 }, (_, i) => `courses/econometrics/c${String(i).padStart(2, '0')}.js`),
     formulasTitle: 'Шпаргалка формул', formulasShort: 'Формулы',
@@ -13,7 +13,7 @@ window.COURSES = [
     }
   },
   {
-    id: 'gchp', title: 'Государственно-частное партнёрство', short: 'ГЧП', teacher: 'Т. А. Спицына', status: 'ready', chapterCount: 16,
+    id: 'gchp', title: 'Государственно-частное партнёрство', short: 'ГЧП', inline: 'государственно-частное партнёрство', teacher: 'Т. А. Спицына', status: 'ready', chapterCount: 16,
     blurb: 'Концессии и соглашения о ГЧП, квази-ГЧП, финансирование проектов, условные обязательства государства и риски.',
     files: ['courses/gchp/widgets.js', ...Array.from({ length: 16 }, (_, i) => `courses/gchp/c${String(i + 1).padStart(2, '0')}.js`)],
     formulasTitle: 'Правила, сроки и расчёты', formulasShort: 'Правила',
@@ -22,6 +22,15 @@ window.COURSES = [
       widget: 'mgd', fig: 'Минимальный гарантированный доход: подвигай фактическую выручку и посмотри, кто покрывает недобор.'
     }
   },
-  { id: 'msfo', title: 'МСФО', status: 'soon', blurb: 'Международные стандарты финансовой отчётности: аренда, запасы, основные средства, обесценение.' },
+  {
+    id: 'msfo', title: 'МСФО', short: 'МСФО', inline: 'МСФО', teacher: 'И. А. Лисовская', status: 'ready', chapterCount: 14,
+    blurb: 'Отчётность по IFRS 18, запасы, основные средства, НМА, инвестиционная недвижимость, обесценение, выручка и аренда — с задачами.',
+    files: ['courses/msfo/widgets.js', ...Array.from({ length: 14 }, (_, i) => `courses/msfo/c${String(i + 1).padStart(2, '0')}.js`)],
+    formulasTitle: 'Формулы и правила', formulasShort: 'Формулы',
+    hero: {
+      lead: 'Все темы со слайдов курса: от отчёта о финансовом положении до аренды по IFRS 16. В каждой главе — расчётные задачи со слайдов с пошаговым решением и тест.',
+      widget: 'impair', fig: 'Тест на обесценение: сначала максимум из двух оценок, потом минимум с балансовой стоимостью.'
+    }
+  },
   { id: 'fm', title: 'Финансовый менеджмент', status: 'soon', blurb: 'Анализ отчётности, стоимость капитала, оценка инвестиций и финансовая устойчивость.' }
 ];

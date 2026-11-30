@@ -101,7 +101,7 @@
   let afterLogin = '#/';
   const login = (mode = 'in') => {
     cur = { course: null, view: 'login' }; renderTop();
-    const ready = COURSES.filter(c => c.status === 'ready').map(c => c.title.toLowerCase());
+    const ready = COURSES.filter(c => c.status === 'ready').map(c => c.inline || c.title);
     app.innerHTML = `<div class="wrap"><div class="auth-page">
       <div class="auth-intro">
         <h1 class="title-xl">${SITE}</h1>
