@@ -67,8 +67,9 @@
   /* только для администратора (правила Firestore проверяют коллекцию admins) */
   A.adminData = async () => {
     const [us, ps] = await Promise.all([db.collection('users').get(), db.collection('progress').get()]);
-    const prog = {}; ps.forEach(d => { prog[d.id] = d.data(); });
-    const out = []; us.forEach(d => out.push(Object.assign({ uid: d.id }, d.data(), { progress: (prog[d.id] || {}).courses || {}, updatedAt: (prog[d.id] || {}).updatedAt })));
+    const est = { serverTimestamps: 'estimate' };
+    const prog = {}; ps.forEach(d => { prog[d.id] = d.data(est); });
+    const out = []; us.forEach(d => out.push(Object.assign({ uid: d.id }, d.data(est), { progress: (prog[d.id] || {}).courses || {}, updatedAt: (prog[d.id] || {}).updatedAt })));
     return out;
   };
 

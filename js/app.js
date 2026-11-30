@@ -28,6 +28,7 @@
   const readLocal = () => { try { return JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch (_) { return {}; } };
   const writeLocal = () => { try { localStorage.setItem(storeKey, JSON.stringify(all)); } catch (_) {} };
   const S_ = id => (all[id] = Object.assign(blank(), all[id] || {}));
+  const peek = id => Object.assign(blank(), all[id] || {});
   const save = () => { writeLocal(); if (A.user) A.push(all); };
   const mergeCourse = (a = {}, b = {}) => {
     a = Object.assign(blank(), a); b = Object.assign(blank(), b);
@@ -131,7 +132,7 @@
       <h1>${name ? esc(name) + ', выбери курс' : 'Выбери курс'}</h1>
       <p class="lead">Каждый курс — по лекциям преподавателя: короткие шаги, живые графики, квиз в конце главы и итоговый экзамен.</p>
       <div class="course-list">${COURSES.map(c => {
-        const st = S_(c.id), done = Object.values(st.quiz).filter(q => q.stars > 0).length, stars = Object.values(st.quiz).reduce((s, q) => s + q.stars, 0);
+        const st = peek(c.id), done = Object.values(st.quiz).filter(q => q.stars > 0).length, stars = Object.values(st.quiz).reduce((s, q) => s + q.stars, 0);
         return c.status === 'ready' ? `<a class="course ready" href="#/${c.id}"><div class="course-t">${esc(c.title)}</div><div class="muted small">${esc(c.teacher || '')}</div>
           <p>${esc(c.blurb)}</p><div class="course-meta">${st.xp ? `<span><b>${st.xp}</b> XP</span><span><b>${done}</b> глав с квизом</span><span>${stars} ★</span>` : '<span>Ещё не начат</span>'}</div></a>`
           : `<div class="course soon" aria-disabled="true"><div class="course-t">${esc(c.title)}</div><p>${esc(c.blurb)}</p><div class="course-meta"><span class="soon-tag">Скоро</span></div></div>`;
