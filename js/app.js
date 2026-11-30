@@ -55,15 +55,24 @@
   };
 
   /* ---------- загрузка курса ---------- */
-  const loading = {};
-  const loadCourse = course => loading[course.id] || (loading[course.id] = new Promise((res, rej) => {
-    course.chapters = [];
-    let i = 0;
-    const next = () => { if (i >= course.files.length) { course.chapters.sort((a, b) => a.n - b.n); return res(course); }
-      window.COURSE = course.chapters;
-      const s = document.createElement('script'); s.src = course.files[i++]; s.onload = next; s.onerror = () => rej(new Error('Не загрузился файл ' + s.src)); document.body.append(s); };
-    next();
-  }));
+  /* курсы грузятся строго по очереди (файлы глав пишут в общий window.COURSE),
+     а файлы одного курса — параллельно, но выполняются по порядку (async = false) */
+  const loading = {}; let queue = Promise.resolve();
+  const loadCourse = course => {
+    if (loading[course.id]) return loading[course.id];
+    const p = queue.then(() => new Promise((res, rej) => {
+      course.chapters = []; window.COURSE = course.chapters;
+      let left = course.files.length;
+      course.files.forEach(src => {
+        const s = document.createElement('script'); s.src = src + '?v=' + (window.CONTENT_V || '1'); s.async = false;
+        s.onload = () => { if (--left === 0) { course.chapters.sort((a, b) => a.n - b.n); res(course); } };
+        s.onerror = () => { delete loading[course.id]; rej(new Error('Не загрузился файл ' + src)); };
+        document.body.append(s);
+      });
+    }));
+    queue = p.catch(() => {});
+    return (loading[course.id] = p);
+  };
 
   /* ---------- шапка ---------- */
   let cur = { course: null, view: '' };
