@@ -96,5 +96,14 @@
    "vtt": "video/gchp/gchp-16.vtt",
    "min": "7"
   }
+ },
+ "msfo": {
+  "14": {
+   "src": "video/msfo/msfo-lease.mp4",
+   "poster": "video/msfo/msfo-lease.jpg",
+   "vtt": "video/msfo/msfo-lease.vtt",
+   "min": "10",
+   "title": "как решать задачи по аренде"
+  }
  }
 }
