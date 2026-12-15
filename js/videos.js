@@ -78,6 +78,12 @@ window.VIDEOS = {
    "poster": "video/gchp/gchp-13.jpg",
    "vtt": "video/gchp/gchp-13.vtt",
    "min": "5"
+  },
+  "14": {
+   "src": "video/gchp/gchp-14.mp4",
+   "poster": "video/gchp/gchp-14.jpg",
+   "vtt": "video/gchp/gchp-14.vtt",
+   "min": "7"
   }
  }
 };
