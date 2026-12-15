@@ -186,7 +186,7 @@
         <h2 id="toc-h">Оглавление</h2>
         <ol class="toc-list">${ch.map(c => { const p = chProgress(cid, c), cls = p.stars ? 'done' : p.seen ? 'started' : '';
           return `<li class="${cls}"><a href="#/${cid}/c${c.n}-1"><span class="toc-n">${c.n}</span><span class="toc-t">${c.title}<small>${c.lecture}</small></span><span class="toc-dots" aria-hidden="true"></span>
-            <span class="toc-meta">${p.seen ? `${p.seen} из ${p.total} §` : `${p.total} §`}</span>${gradeHTML(p.grade)}</a></li>`; }).join('')}</ol>
+            <span class="toc-meta">${((window.VIDEOS || {})[cid] || {})[c.n] ? `<span class="toc-vid" title="Есть видеоурок">▶ ${window.VIDEOS[cid][c.n].min} мин</span> · ` : ''}${p.seen ? `${p.seen} из ${p.total} §` : `${p.total} §`}</span>${gradeHTML(p.grade)}</a></li>`; }).join('')}</ol>
         <ol class="toc-list toc-app">
           <li><a href="#/${cid}/glossary"><span class="toc-n">А</span><span class="toc-t">Словарь терминов</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${glossN} терминов</span>${gradeHTML(null)}</a></li>
           <li><a href="#/${cid}/formulas"><span class="toc-n">Б</span><span class="toc-t">${course.formulasTitle || 'Формулы и правила'}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-meta">${formN} на одной странице</span>${gradeHTML(null)}</a></li>
@@ -206,15 +206,19 @@
     seen.add(k); st.seen[c.n] = [...seen]; save();
     const nxt = course.chapters.find(x => x.n === c.n + 1);
     const p = chProgress(cid, c);
+    const vid = ((window.VIDEOS || {})[cid] || {})[c.n];
+    const vidHTML = vid && k === 1 ? `<figure class="lesson-video"><video controls preload="none" playsinline poster="${vid.poster}"><source src="${vid.src}" type="video/mp4">${vid.vtt ? `<track kind="subtitles" srclang="ru" label="Русские субтитры" src="${vid.vtt}">` : ''}</video>
+          <figcaption><b>Видеоурок${vid.title ? ': ' + vid.title : ` к главе ${c.n}`}</b> · ${vid.min} мин. Озвучка синтезированная; субтитры включаются в плеере.</figcaption></figure>` : '';
     app.innerHTML = `<div class="wrap chapter">
       <aside class="steps-nav" aria-label="Параграфы главы ${c.n}">
         <a class="back" href="#/${cid}">Оглавление</a>
         <p class="sn-ch">Глава ${c.n}. ${c.title}</p>
+        ${vid && k !== 1 ? `<a class="sn-video" href="#/${cid}/c${c.n}-1">▶ Видеоурок к главе, ${vid.min} мин</a>` : ''}
         <ol>${c.steps.map((x, i) => `<li class="${seen.has(i + 1) ? 'seen' : ''}"><a href="#/${cid}/c${c.n}-${i + 1}" ${i + 1 === k ? 'aria-current="step"' : ''}><span class="sn-n">${c.n}.${i + 1}</span><span class="sn-t">${x.t}</span></a></li>`).join('')}
           <li class="quiz-link"><a href="#/${cid}/q${c.n}"><span class="sn-n"></span><span class="sn-t">Тест по главе${p.grade ? ` <span class="grade g${p.grade} sm" title="Оценка: ${p.grade}">${p.grade}</span>` : ''}</span></a></li></ol></aside>
       <article class="lesson">
         <header class="lesson-head"><p class="kicker">Глава ${c.n}. ${c.title}. <span class="muted">${c.lecture}</span></p><h1><span class="para">§ ${c.n}.${k}</span> ${s.t}</h1></header>
-        <div class="lesson-body" id="lb">${s.body}</div>
+        ${vidHTML}<div class="lesson-body" id="lb">${s.body}</div>
         <nav class="lesson-foot" aria-label="Соседние параграфы">
           ${k > 1 ? `<a class="prev" href="#/${cid}/c${c.n}-${k - 1}"><small>Назад</small>§ ${c.n}.${k - 1}. ${c.steps[k - 2].t}</a>` : '<span></span>'}
           ${k < c.steps.length ? `<a class="btn" href="#/${cid}/c${c.n}-${k + 1}">Дальше: § ${c.n}.${k + 1}</a>` : `<a class="btn" href="#/${cid}/q${c.n}">Пройти тест по главе ${c.n}</a>`}

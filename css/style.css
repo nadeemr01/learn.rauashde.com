@@ -184,6 +184,13 @@ b, strong { font-weight: 600; }
 .steps-nav { position: sticky; top: 80px; align-self: start; font-family: var(--sans); max-height: calc(100vh - 100px); overflow: auto; }
 .steps-nav .back { font-size: 14.5px; }
 .sn-ch { font-size: 13.5px; color: var(--ink-soft); margin: 18px 0 8px; line-height: 1.4; }
+.sn-video { display: block; font: 600 13.5px/1.4 var(--sans); color: var(--accent); text-decoration: none; margin: -2px 0 10px; }
+.sn-video:hover { text-decoration: underline; }
+.lesson-video { margin: 0 0 30px; }
+.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 4px; }
+.lesson-video figcaption { font: 14px/1.45 var(--sans); color: var(--ink-soft); margin-top: 8px; }
+.lesson-video figcaption b { color: var(--ink); font-weight: 600; }
+.toc-vid { color: var(--accent); white-space: nowrap; }
 .steps-nav ol { list-style: none; margin: 0; padding: 0; }
 .steps-nav li a { display: grid; grid-template-columns: 40px 1fr; gap: 4px; padding: 6px 0 6px 0; color: var(--ink-soft); text-decoration: none; font-size: 14.5px; line-height: 1.35; border-left: 2px solid transparent; padding-left: 10px; }
 .steps-nav li a:hover { color: var(--ink); }

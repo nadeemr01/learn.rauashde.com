@@ -1,0 +1,23 @@
+/* Видеоуроки по главам (генерируется из video/manifest.json). */
+window.VIDEOS = {
+ "gchp": {
+  "1": {
+   "src": "video/gchp/gchp-01.mp4",
+   "poster": "video/gchp/gchp-01.jpg",
+   "vtt": "video/gchp/gchp-01.vtt",
+   "min": "6"
+  },
+  "2": {
+   "src": "video/gchp/gchp-02.mp4",
+   "poster": "video/gchp/gchp-02.jpg",
+   "vtt": "video/gchp/gchp-02.vtt",
+   "min": "7"
+  },
+  "3": {
+   "src": "video/gchp/gchp-03.mp4",
+   "poster": "video/gchp/gchp-03.jpg",
+   "vtt": "video/gchp/gchp-03.vtt",
+   "min": "5"
+  }
+ }
+};
