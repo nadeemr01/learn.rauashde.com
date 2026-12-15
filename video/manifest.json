@@ -47,6 +47,12 @@
    "poster": "video/gchp/gchp-08.jpg",
    "vtt": "video/gchp/gchp-08.vtt",
    "min": "7"
+  },
+  "9": {
+   "src": "video/gchp/gchp-09.mp4",
+   "poster": "video/gchp/gchp-09.jpg",
+   "vtt": "video/gchp/gchp-09.vtt",
+   "min": "9"
   }
  }
 }
